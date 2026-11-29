@@ -6,13 +6,13 @@ return {
     branch = "main",
     lazy = false,
     keys = {
-        { '<leader>az', function() Snacks.zen() end },
-        { '<leader>g',  function() Snacks.lazygit() end, mode = 'n', desc = 'Open lazygit' },
+        { '<leader>az', function() require("snacks").zen() end },
+        { '<leader>g',  function() require("snacks").lazygit() end, mode = 'n', desc = 'Open lazygit' },
         {
             open_ft.key,
             function()
-                Snacks.explorer({
-                    layout = { layout = { position = "right" } },
+                require("snacks").explorer({
+                    layout = { layout = { position = "right" }, preset = "sidebar" },
                     jump = { close = true },
                 });
             end,
@@ -21,6 +21,25 @@ return {
         },
     },
     opts = {
+        picker = {
+            win = {
+                input = {
+                    keys = {
+                        ['<C-d>'] = { 'preview_scroll_down', mode = { 'i', 'n' } },
+                        ['<C-u>'] = { 'preview_scroll_up', mode = { 'i', 'n' } },
+                        ['<C-f>'] = { 'list_scroll_down', mode = { 'i', 'n' } },
+                        ['<C-b>'] = { 'list_scroll_up', mode = { 'i', 'n' } },
+                    },
+                },
+            },
+            layout = {
+                cycle = true,
+                preset = 'custom',
+            },
+            layouts = {
+                custom = require('utils.snacks_theme').get_snacks_theme().layout,
+            },
+        },
         zen = {
             toggles = {
                 dim = false,
