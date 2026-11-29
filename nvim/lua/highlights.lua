@@ -84,3 +84,26 @@ vim.api.nvim_set_hl(0, 'GitGraphBranch5', { fg = '#d5651c' })
 -- })
 --
 -- vim.api.nvim_set_hl(0, 'NormalFloat', { link = 'Normal' })
+vim.api.nvim_set_hl(0, 'SnacksPickerBorder', {
+    fg = '#555555',
+    bold = true,
+})
+
+vim.api.nvim_set_hl(0, 'SnacksPicker', {
+    link = 'Normal',
+})
+
+vim.api.nvim_set_hl(0, 'SnacksPickerInputTitle', {
+    fg = '#89b4fa',
+    bold = true,
+})
+
+vim.api.nvim_set_hl(0, 'SnacksPickerListTitle', {
+    fg = '#a6e3a1',
+    bold = true,
+})
+
+vim.api.nvim_set_hl(0, 'SnacksPickerPreviewTitle', {
+    fg = '#cba6f7',
+    bold = true,
+})

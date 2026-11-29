@@ -21,6 +21,19 @@ return {
         },
     },
     opts = {
+        picker = require("utils.snacks_theme").get_snacks_theme({
+            win = {
+                input = {
+                    keys = {
+                        ['<C-d>'] = { 'preview_scroll_down', mode = { 'i', 'n' } },
+                        ['<C-u>'] = { 'preview_scroll_up', mode = { 'i', 'n' } },
+                    },
+                },
+            },
+            layout = {
+                cycle = true,
+            },
+        }),
         zen = {
             toggles = {
                 dim = false,

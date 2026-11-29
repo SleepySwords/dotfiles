@@ -65,32 +65,64 @@ map(
 map({ 'n' }, 'K', function() vim.lsp.buf.hover() end, default('LSP Hover'))
 
 -- Bindings for Telescope and Nvim Tree
-map(
-    { 'n' },
-    '<leader>f',
-    function()
-        local ok = pcall(require("telescope.builtin").git_files)
 
-        if not ok then
-            require("telescope.builtin").find_files()
-        end
-    end,
-    default('Open File Picker')
-)
-map(
-    { 'n' },
-    '<leader>F',
-    function()
-        require("telescope.builtin").find_files({ no_ignore = true, no_ignore_parent = true })
-    end,
-    default('Open File Picker')
-)
-map(
-    { 'n' },
-    '<leader>ag',
-    function() require("telescope.builtin").live_grep() end,
-    default('Open Live Grep')
-)
+---@diagnostic disable-next-line: unused-function, unused-local
+local function telescope_bindings()
+    map(
+        { 'n' },
+        '<leader>f',
+        function()
+            local ok = pcall(require("telescope.builtin").git_files)
+
+            if not ok then
+                require("telescope.builtin").find_files()
+            end
+        end,
+        default('Open File Picker')
+    )
+    map(
+        { 'n' },
+        '<leader>F',
+        function()
+            require("telescope.builtin").find_files({ no_ignore = true, no_ignore_parent = true })
+        end,
+        default('Open File Picker')
+    )
+    map(
+        { 'n' },
+        '<leader>ag',
+        function() require("telescope.builtin").live_grep() end,
+        default('Open Live Grep')
+    )
+end
+
+local function snacks_bindings()
+    map(
+        { 'n' },
+        '<leader>f',
+        function()
+            require("snacks").picker.files()
+        end,
+        default('Open File Picker')
+    )
+    map(
+        { 'n' },
+        '<leader>F',
+        function()
+            require("snacks").picker.files({ ignored = true, hidden = true })
+        end,
+        default('Open File Picker')
+    )
+    map(
+        { 'n' },
+        '<leader>ag',
+        function() require("snacks").picker.grep() end,
+        default('Open Live Grep')
+    )
+end
+
+snacks_bindings()
+
 map(
     'n',
     '<leader>b',
