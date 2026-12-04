@@ -168,7 +168,12 @@ return {
                                     local _, hl, _ = require('mini.icons').get('lsp', ctx.kind)
                                     return hl
                                 end,
-                            }
+                            },
+                            label = {
+                                text = function(ctx)
+                                    return (ctx.label .. ' ' .. ctx.label_detail):gsub("…%s+", "…")
+                                end,
+                            },
                         }
                     }
                 },
@@ -181,7 +186,7 @@ return {
                 list = {
                     selection =
                     {
-                        auto_insert = true,
+                        -- auto_insert = true,
                         preselect = function(ctx)
                             return ctx.mode ~= 'cmdline' and vim.bo[ctx.bufnr].filetype ~= 'DressingInput'
                         end,

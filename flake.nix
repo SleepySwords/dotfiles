@@ -9,7 +9,7 @@
           export XDG_CONFIG_HOME="$HOME/$DOTFILES_RELATIVE_PATH"
           export STARSHIP_CONFIG=$XDG_CONFIG_HOME/starship.toml
       '';
-      packages = [ pkgs.neovim pkgs.fish pkgs.zsh pkgs.ripgrep pkgs.starship ];
+      packages = [ pkgs.neovim pkgs.fish pkgs.zsh pkgs.ripgrep pkgs.starship pkgs.rust-analyzer pkgs.cargo ];
     in
     {
       devShells.aarch64-darwin.default = pkgs.mkShell {
