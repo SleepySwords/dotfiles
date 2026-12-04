@@ -186,7 +186,7 @@ return {
                 list = {
                     selection =
                     {
-                        -- auto_insert = true,
+                        auto_insert = false,
                         preselect = function(ctx)
                             return ctx.mode ~= 'cmdline' and vim.bo[ctx.bufnr].filetype ~= 'DressingInput'
                         end,
