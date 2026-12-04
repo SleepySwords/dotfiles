@@ -30,6 +30,7 @@ return {
         opts = {
             keymap = {
                 preset = 'enter',
+                ['<C-y>'] = { 'select_and_accept', 'fallback' },
                 ['<Tab>'] = { function()
                     local luasnip = require('luasnip')
                     if luasnip.expand_or_locally_jumpable() then

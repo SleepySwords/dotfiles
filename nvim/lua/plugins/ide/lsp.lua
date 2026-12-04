@@ -102,6 +102,7 @@ return {
     {
         'saghen/blink.cmp',
         dependencies = {
+            'saghen/blink.lib',
             'rafamadriz/friendly-snippets',
             'mini.icons',
             {
@@ -118,10 +119,14 @@ return {
                 end,
             },
         },
-        version = '*',
+        build = function()
+            require('blink.cmp').build():pwait()
+        end,
+        -- version = '*',
         opts = {
             keymap = {
                 preset = 'enter',
+                ['<C-y>'] = { 'select_and_accept', 'fallback' },
                 ['<Tab>'] = { function()
                     local luasnip = require('luasnip')
                     if luasnip.expand_or_locally_jumpable() then
@@ -192,6 +197,7 @@ return {
                 }
             },
             snippets = { preset = 'luasnip' },
+            fuzzy = { implementation = "rust" },
         },
         opts_extend = { 'sources.default' },
     },
