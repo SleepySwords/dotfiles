@@ -83,9 +83,6 @@ export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -200'"
 alias dev "cd ~/stuff/dev"
 alias school "cd ~/stuff/school/RMIT/year3"
 
-starship init fish | source
-# enable_transience
-
 # FIXME: i'm fairly sure nix-darwin is somehow messing with the fish_user_paths variable using global instead of universal and that is breaking fish_add_path as that only updates the global variable.
 
 zoxide init fish | source
@@ -118,3 +115,20 @@ end
 
 # Added by `rbenv init` on Wed  5 Aug 2026 20:53:01 AEST
 status --is-interactive; and rbenv init - --no-rehash fish | source
+
+# Keep vi-mode redraws in Fish without launching an external prompt renderer.
+if status is-interactive
+    function fish_prompt
+        set_color FC4DFF
+        printf '%s' (prompt_pwd -d 1 -D 3)
+        set_color green
+        if test "$fish_bind_mode" = default
+            printf ' ❮ '
+        else
+            printf ' ❯ '
+        end
+        set_color normal
+    end
+
+    function fish_right_prompt; end
+end
