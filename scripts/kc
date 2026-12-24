@@ -1,3 +1,5 @@
+#!/bin/bash
+
 # Initial setup
 
 WORKTREE_FOLDER=${WORKTREE_FOLDER:-.worktrees}

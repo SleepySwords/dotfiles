@@ -5,13 +5,15 @@ set home ".clangd"
 set application_support_config "lazygit" "com.mitchellh.ghostty"
 for config in $dot_configs
     rm -rf $config
-    cp -r ~/.config/$config .
+    cp -rL ~/.config/$config .
 end
 for config in $application_support_config
     rm -rf $config
-    cp -r ~/Library/Application\ Support/$config .
+    cp -rL ~/Library/Application\ Support/$config .
 end
 for config in $home
     rm -rf $config
-    cp -r ~/$config .
+    cp -rL ~/$config .
 end
+
+chmod -R +rw .

@@ -1,3 +1,5 @@
+config-version = 2
+
 # Place a copy of this config to ~/.aerospace.toml
 # After that, you can edit ~/.aerospace.toml to your liking
 
@@ -7,6 +9,8 @@ after-startup-command = []
 
 # Start AeroSpace at login
 start-at-login = false
+
+experimental-native-tabs = true
 
 # Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true
@@ -60,7 +64,7 @@ automatically-unhide-macos-hidden-apps = false
     ctrl-alt-left = 'workspace prev'
     ctrl-alt-right = 'workspace next'
 
-    alt-shift-semicolon = 'mode service'
+    alt-esc = 'mode service'
 
 [mode.service.binding]
     esc = ['reload-config', 'mode main']
@@ -100,9 +104,13 @@ automatically-unhide-macos-hidden-apps = false
     enter = ['exec-and-forget sh ~/.config/scripts/open_raycast.sh', 'mode main']
 
 [mode.move.binding]
-    p = 'mode personal_move'
-    d = 'mode dev_move'
-    u = 'mode uni_move'
+    shift-p = 'mode personal_move'
+    shift-d = 'mode dev_move'
+    shift-u = 'mode uni_move'
+
+    p = ['move-node-to-workspace personal-1', 'workspace personal-1','mode main']
+    d = ['move-node-to-workspace dev-1', 'workspace dev-1', 'mode main']
+    u = ['move-node-to-workspace uni-1', 'workspace uni-1','mode main']
     m = ['move-node-to-workspace discord', 'mode main']
     esc = 'mode main'
 
@@ -128,9 +136,14 @@ automatically-unhide-macos-hidden-apps = false
     esc = 'mode main'
 
 [mode.goto.binding]
-    p = 'mode personal_goto'
-    d = 'mode dev_goto'
-    u = 'mode uni_goto'
+    shift-p = 'mode personal_goto'
+    shift-d = 'mode dev_goto'
+    shift-u = 'mode uni_goto'
+
+
+    p = ['workspace personal-1', 'mode main']
+    d = ['workspace dev-1', 'mode main']
+    u = ['workspace uni-1', 'mode main']
     m = ['workspace discord', 'mode main']
     esc = 'mode main'
 
@@ -164,4 +177,3 @@ run = [
   # - https://github.com/ghostty-org/ghostty/issues/2006
   "layout floating",
 ]
-
