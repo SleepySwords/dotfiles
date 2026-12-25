@@ -2,7 +2,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 # Inserts a blank line between shell prompts
-add_newline = false
+add_newline = true
 # Show context on the first line and leave the second line for input.
 format = """
 $username$hostname$directory $fill $conda$git_branch$git_state$git_status $git_metrics$status( $cmd_duration)\
@@ -43,6 +43,7 @@ format = '[+$added]($added_style)/[-$deleted]($deleted_style) '
 [git_branch]
 # format = '[$symbol$branch(:$remote_branch)]($style)'
 format = '[$symbol$branch(staged)]($style)'
+
 
 [cmd_duration]
 min_time = 50
