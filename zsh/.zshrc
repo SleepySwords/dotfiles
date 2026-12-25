@@ -1,9 +1,5 @@
-export GPG_TTY=$(tty)
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+if [[ -t 0 ]]; then
+  export GPG_TTY="$(tty)"
 fi
 
 
@@ -14,7 +10,8 @@ fi
 export ZSH="$HOME/.oh-my-zsh"
 
 
-# Add this before sourcing Oh My Zsh
+# Initialize vi mode before installing fzf and Starship's ZLE widgets.
+ZVM_INIT_MODE=sourcing
 function zvm_after_init() {
   bindkey '^[[A' history-substring-search-up
   bindkey '^[[B' history-substring-search-down
@@ -25,7 +22,7 @@ function zvm_after_init() {
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 # ZSH_THEME="robbyrussell"
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME=""
 
 setopt INC_APPEND_HISTORY        # Write to the history file immediately, not when the shell exits.
 setopt SHARE_HISTORY             # Share history between all sessions.
@@ -123,7 +120,6 @@ source $ZSH/oh-my-zsh.sh
 
 setopt auto_cd
 setopt COMPLETE_ALIASES
-autoload -Uz compinit && compinit
 
 # load module for list-style selection
 zmodload zsh/complist
@@ -166,4 +162,7 @@ bindkey -M menuselect '?' history-incremental-search-forward
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
+# [[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
+
+# To customize prompt, run `p10k configure` or edit ~/.config/zsh/.p10k.zsh.
+source "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config}/zsh}/interactive.zsh"

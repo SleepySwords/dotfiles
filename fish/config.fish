@@ -116,19 +116,6 @@ end
 # Added by `rbenv init` on Wed  5 Aug 2026 20:53:01 AEST
 status --is-interactive; and rbenv init - --no-rehash fish | source
 
-# Keep vi-mode redraws in Fish without launching an external prompt renderer.
-if status is-interactive
-    function fish_prompt
-        set_color FC4DFF
-        printf '%s' (prompt_pwd -d 1 -D 3)
-        set_color green
-        if test "$fish_bind_mode" = default
-            printf ' ❮ '
-        else
-            printf ' ❯ '
-        end
-        set_color normal
-    end
-
-    function fish_right_prompt; end
+if status is-interactive; and command -q starship
+    starship init fish | source
 end
