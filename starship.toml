@@ -24,6 +24,9 @@ fish_style_pwd_dir_length = 1
 disabled = true
 
 [git_status]
+disabled = true
+ignore_submodules = true
+use_git_executable = true
 ahead = '[⇡${count} ](yellow)'
 diverged = '[⇕ ⇡${ahead_count} ⇣${behind_count} ](yellow)'
 behind = '[⇣${count} ](yellow)'

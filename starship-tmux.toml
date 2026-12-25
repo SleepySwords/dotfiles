@@ -1,0 +1,35 @@
+# Get editor completions based on the config schema
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = ' $git_branch$git_state$git_status$git_metrics$time'
+add_newline = false
+
+[git_branch]
+format = '#\[fg=cyan,bold\]$symbol$branch #\[default\]'
+style = ''
+
+[git_status]
+style = ''
+use_git_executable = true
+ahead      = '#\[fg=yellow\]⇡${count} #\[default\]'
+diverged   = '#\[fg=yellow\]⇕ ⇡${ahead_count} ⇣${behind_count} #\[default\]'
+behind     = '#\[fg=yellow\]⇣${count} #\[default\]'
+staged     = '#\[fg=green\] ${count} #\[default\]'
+deleted    = '#\[fg=green\] ${count} #\[default\]'
+renamed    = '#\[fg=green\]󰗧${count} #\[default\]'
+modified   = '#\[fg=red\] ${count} #\[default\]'
+untracked  = '#\[fg=red\]?${count} #\[default\]'
+stashed    = ''
+format     = '($all_status$ahead_behind)'
+
+[time]
+disabled = false
+format = '(#\[fg=red\]$time#\[default\] )'
+style = 'bright-black'
+# Optional: set a strftime/chrono pattern, e.g. "%H:%M:%S" or "%I:%M %p"
+time_format = '%H:%M'
+
+[git_metrics]
+disabled = true
+only_nonzero_diffs = true
+format = '(#\[fg=green\]+$added#\[default\] )(#\[fg=red\]-$deleted#\[default\] )'

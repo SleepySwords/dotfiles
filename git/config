@@ -2,8 +2,8 @@
     pager = delta
     editor = nvim
     autocrlf = input
-    untrackedCache = true
-    fsmonitor = true
+	untrackedCache = true
+	fsmonitor = true
 
 [status]
     branch = true
