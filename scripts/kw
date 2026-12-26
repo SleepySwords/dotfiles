@@ -1,0 +1,32 @@
+#!/bin/bash
+
+WORKTREE_FOLDER=${WORKTREE_FOLDER:-.worktrees}
+
+if [ ! -d $WORKTREE_FOLDER ]; then
+    GIT_ROOT=$(git rev-parse --path-format=absolute --git-common-dir)/../
+    WORKTREE_FOLDER=$GIT_ROOT/${WORKTREE_FOLDER}
+fi
+
+if [ ! -d $WORKTREE_FOLDER ]; then
+    echo "Worktree folder does not exist!"
+    exit 1
+fi
+
+if (( $# == 0 )); then
+    RESULT=$(ls -1 $WORKTREE_FOLDER | fzf)
+    SESSION=${RESULT%%:*}
+else
+    SESSION=$1
+fi
+
+if [[ ! -n $SESSION ]]; then
+    echo "You did not select an option"
+    exit 1
+fi
+
+cd $WORKTREE_FOLDER/$SESSION
+if [[ -n "$TMUX" ]]; then
+    tmux new -d -s $SESSION 2>/dev/null; tmux switch-client -t $SESSION
+else
+    tmux new -A -s $SESSION
+fi

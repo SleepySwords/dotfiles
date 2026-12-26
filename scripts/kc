@@ -1,9 +1,16 @@
 #!/bin/bash
 
-# Initial setup
+GIT_ROOT=$(git rev-parse --path-format=absolute --git-common-dir)/../
 
-WORKTREE_FOLDER=${WORKTREE_FOLDER:-.worktrees}
+if (( $? != 0 )); then
+  echo 'You are not inside a git directory'
+  exit 1
+fi
+
+cd $GIT_ROOT
+
 BRANCH=$1
+WORKTREE_FOLDER=${WORKTREE_FOLDER:-.worktrees}
 
 if [ ! -d $WORKTREE_FOLDER ]; then
     mkdir -p $WORKTREE_FOLDER
@@ -18,7 +25,14 @@ fi
 
 
 echo "Creating worktree for $BRANCH"
-git worktree add $WORKTREE_FOLDER/$BRANCH $BRANCH
+SESSION=${SESSION:-$BRANCH}
+git worktree add $WORKTREE_FOLDER/$SESSION $BRANCH
 
-cd $WORKTREE_FOLDER/$BRANCH
-tmux new -A -s $BRANCH
+cd $WORKTREE_FOLDER/$SESSION
+tmux new -A -s $SESSION
+
+if [[ -n "$TMUX" ]]; then
+    tmux new -d -s $SESSION 2>/dev/null; tmux switch-client -t $SESSION
+else
+    tmux new -A -s $SESSION
+fi

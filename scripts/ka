@@ -1,7 +1,14 @@
 #!/bin/bash
+if (( $# == 0 )); then
+    RESULT=$(tmux list-sessions | fzf)
+    SESSION=${RESULT%%:*}
+else
+    SESSION=$1
+fi
 
-WORKTREE_FOLDER=${WORKTREE_FOLDER:-.worktrees}
-BRANCH=$1
+if [ -n "$TMUX" ]; then
+    tmux switch-client -t $SESSION
+else
+    tmux new -A -s $SESSION
+fi
 
-cd $WORKTREE_FOLDER/$BRANCH
-tmux new -A -s $BRANCH

@@ -1,8 +1,13 @@
 #!/bin/bash
 
 [[ -n "${TMUX+set}" ]] && SESSION=$(tmux display-message -p '#S')
-
 SESSION=${1:-$SESSION}
 
-tmux kill-session
-git worktree remove $SESSION
+if [[ ! -n $SESSION ]]; then
+    echo "Please specify a session"
+    exit 1
+fi
+
+git worktree remove $SESSION && tmux kill-session
+
+echo "Removed session $SESSION"

@@ -1,3 +1,4 @@
 #!/bin/bash
 
+# prefix + d exists, so this may just get removed
 tmux detach
