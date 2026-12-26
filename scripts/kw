@@ -1,5 +1,6 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
+# FIXME: use worktree lists
 WORKTREE_FOLDER=${WORKTREE_FOLDER:-.worktrees}
 
 if [ ! -d $WORKTREE_FOLDER ]; then

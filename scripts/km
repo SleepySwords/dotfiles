@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+SESSION=main
+
+if [[ -n "$TMUX" ]]; then
+    tmux new -d -s $SESSION 2>/dev/null; tmux switch-client -t $SESSION
+else
+    tmux new -A -s $SESSION
+fi

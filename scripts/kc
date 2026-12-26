@@ -1,38 +1,58 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-GIT_ROOT=$(git rev-parse --path-format=absolute --git-common-dir)/../
+WORKTREE=true
 
-if (( $? != 0 )); then
-  echo 'You are not inside a git directory'
-  exit 1
+while getopts ":nh" opt; do
+  case $opt in
+    n)
+      WORKTREE=false
+      ;;
+    h)
+      echo "Usage: $0 [-n] filename"
+      exit 0
+      ;;
+  esac
+done
+
+shift $((OPTIND - 1))
+
+if $WORKTREE ; then
+    GIT_ROOT=$(git rev-parse --path-format=absolute --git-common-dir)/../
+
+    if (( $? != 0 )); then
+      echo 'You are not inside a git directory'
+      exit 1
+    fi
+
+    cd $GIT_ROOT
+
+    BRANCH=$1
+    WORKTREE_FOLDER=${WORKTREE_FOLDER:-.worktrees}
+
+    if [ ! -d $WORKTREE_FOLDER ]; then
+        mkdir -p $WORKTREE_FOLDER
+        echo "/$WORKTREE_FOLDER/" >> .git/info/exclude
+        echo 'Created worktree folder'
+    fi
+
+    if ! git show-ref --verify --quiet refs/heads/$BRANCH; then
+      echo "Creating branch for $BRANCH"
+      git branch $BRANCH
+    fi
+
+
+    echo "Creating worktree for $BRANCH"
+    SESSION=${SESSION:-$BRANCH}
+    git worktree add $WORKTREE_FOLDER/$SESSION $BRANCH
+
+    cd $WORKTREE_FOLDER/$SESSION
+else
+    SESSION=$1
 fi
-
-cd $GIT_ROOT
-
-BRANCH=$1
-WORKTREE_FOLDER=${WORKTREE_FOLDER:-.worktrees}
-
-if [ ! -d $WORKTREE_FOLDER ]; then
-    mkdir -p $WORKTREE_FOLDER
-    echo "/$WORKTREE_FOLDER/" >> .git/info/exclude
-    echo 'Created worktree folder'
-fi
-
-if ! git show-ref --verify --quiet refs/heads/$BRANCH; then
-  echo "Creating branch for $BRANCH"
-  git branch $BRANCH
-fi
-
-
-echo "Creating worktree for $BRANCH"
-SESSION=${SESSION:-$BRANCH}
-git worktree add $WORKTREE_FOLDER/$SESSION $BRANCH
-
-cd $WORKTREE_FOLDER/$SESSION
-tmux new -A -s $SESSION
 
 if [[ -n "$TMUX" ]]; then
-    tmux new -d -s $SESSION 2>/dev/null; tmux switch-client -t $SESSION
+    echo $SESSION
+    tmux new -d -s "$SESSION" 2>/dev/null; tmux switch-client -t "$SESSION"
 else
     tmux new -A -s $SESSION
 fi
