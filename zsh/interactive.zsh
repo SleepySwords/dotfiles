@@ -57,13 +57,67 @@ function y() {
   }
 }
 
-export FZF_DEFAULT_OPTS="
-  --color=fg:#000000,fg+:#262626,bg:#ffffff,bg+:#bcb6b6
-  --color=hl:#5f87af,hl+:#5fd7ff,info:#afaf87,marker:#87ff00
-  --color=prompt:#d7005f,spinner:#af5fff,pointer:#af5fff,header:#87afaf
-  --color=gutter:#bcb6b6,border:#262626,label:#aeaeae,query:#343434
+
+function adjust() {
+  local component
+  local -a rgb=()
+  for component in $@; do
+    a=($(((128 - $component))))
+    rgb+=($(($component + $a * 3 / 10 )))
+  done
+
+  printf "#%02x%02x%02x\n" $rgb[@]
+}
+
+function terminal_colour() {
+  local response=""
+  local -a rgb=()
+  local prefix=$'\e]'"$1;rgb:"
+
+  printf "\e]%s;?\a" "$1" > /dev/tty
+  while read -r -s -k 1 -t 0.2 char; do
+      [[ $char == $'\a' || $char == $'\\' ]] && break
+      response+="$char"
+  done
+  # Removes the ESC if present when OSC uses ST termination
+  response=${response%$'\e'}
+
+  [[ $response == "$prefix"* ]] || return 1
+
+  colour=${response#"$prefix"}
+  splits=(${(@s:/:)colour})
+
+  local component
+  for component in $splits[@]; do
+    rgb+=($(( 255 * 16#$component / (16**${#component} - 1) )))
+  done
+
+  printf $(adjust "$rgb[@]")
+}
+
+FZF_DEFAULT_OPTS="
   --prompt='> ' --marker='>' --pointer='◆' --separator='' --scrollbar='│'
   --info=default --preview 'bat --color=always {}' --preview-window=border-sharp,~3"
+
+() {
+  local old bg fg
+
+  old=$(stty -g < /dev/tty) || return 1
+
+  {
+    stty raw -echo min 0 time 5 < /dev/tty || return 1
+
+    if bg=$(terminal_colour 11) && fg=$(terminal_colour 10); then
+      FZF_DEFAULT_OPTS+="
+        --color=bg+:$bg,fg+:$fg"
+    fi
+  } always {
+    stty "$old" < /dev/tty
+  }
+}
+
+export FZF_DEFAULT_OPTS
+
 export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -200'"
 if [[ -t 0 ]] && (( $+commands[fzf] )); then
   source <(fzf --zsh)
