@@ -42,7 +42,7 @@ if $WORKTREE ; then
 
 
     echo "Creating worktree for $BRANCH"
-    SESSION=${SESSION:-$BRANCH}
+    SESSION=${2:-$BRANCH}
     git worktree add $WORKTREE_FOLDER/$SESSION $BRANCH
 
     cd $WORKTREE_FOLDER/$SESSION

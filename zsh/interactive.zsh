@@ -95,28 +95,34 @@ function terminal_colour() {
   printf $(adjust "$rgb[@]")
 }
 
-FZF_DEFAULT_OPTS="
+() {
+  if [[ -n $FZF_DEFAULT_OPTS ]]; then
+    return 1
+  fi
+
+  FZF_DEFAULT_OPTS="
   --prompt='> ' --marker='>' --pointer='◆' --separator='' --scrollbar='│'
   --info=default --preview 'bat --color=always {}' --preview-window=border-sharp,~3"
 
-() {
-  local old bg fg
+  () {
+    local old bg fg
 
-  old=$(stty -g < /dev/tty) || return 1
+    old=$(stty -g < /dev/tty) || return 1
 
-  {
-    stty raw -echo min 0 time 5 < /dev/tty || return 1
+    {
+      stty raw -echo min 0 time 5 < /dev/tty || return 1
 
-    if bg=$(terminal_colour 11) && fg=$(terminal_colour 10); then
-      FZF_DEFAULT_OPTS+="
+      if bg=$(terminal_colour 11) && fg=$(terminal_colour 10); then
+        FZF_DEFAULT_OPTS+="
         --color=bg+:$bg,fg+:$fg"
-    fi
-  } always {
-    stty "$old" < /dev/tty
+      fi
+    } always {
+      stty "$old" < /dev/tty
+    }
   }
-}
 
-export FZF_DEFAULT_OPTS
+  export FZF_DEFAULT_OPTS
+}
 
 export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -200'"
 if [[ -t 0 ]] && (( $+commands[fzf] )); then

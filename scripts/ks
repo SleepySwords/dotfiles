@@ -1,3 +1,37 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-tmux detach
+verbose=false
+file=""
+
+# Leading colon (:) enables silent error handling
+# A colon after a letter (f:) means that flag requires an argument
+while getopts ":vf:h" opt; do
+  case $opt in
+    v)
+      verbose=true
+      ;;
+    f)
+      file="$OPTARG" # $OPTARG holds the value passed to -f
+      ;;
+    h)
+      echo "Usage: $0 [-v] [-f filename]"
+      exit 0
+      ;;
+    \?)
+      echo "Invalid option: -$OPTARG" >&2
+      exit 1
+      ;;
+    :)
+      echo "Option -$OPTARG requires an argument." >&2
+      exit 1
+      ;;
+  esac
+done
+
+# Shift processed flags out so $1, $2, etc. refer to remaining positional arguments
+shift $((OPTIND - 1))
+
+echo "Verbose: $verbose"
+echo "File: $file"
+echo "Remaining args: $@"
+

@@ -1,13 +1,22 @@
 #!/usr/bin/env bash
 
-[[ -n "${TMUX+set}" ]] && SESSION=$(tmux display-message -p '#S')
-SESSION=${1:-$SESSION}
+# TODO: merge worktree ls and tmux list sessions
+
+if (( $# == 0 )); then
+    RESULT=$(tmux list-sessions | fzf)
+    SESSION=${RESULT%%:*}
+else
+    SESSION=$1
+fi
+
+# [[ -n "${TMUX+set}" ]] && SESSION=$(tmux display-message -p '#S')
 
 if [[ ! -n $SESSION ]]; then
     echo "Please specify a session"
     exit 1
 fi
 
-git worktree remove $SESSION && tmux kill-session
+# Check if there exists a worktree
+git worktree remove "$SESSION" && tmux kill-session -t "$SESSION"
 
 echo "Removed session $SESSION"
