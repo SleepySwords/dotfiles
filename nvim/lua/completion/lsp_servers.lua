@@ -141,7 +141,7 @@ function M.setup()
         -- 'nil_ls',
         'nixd',
         -- 'csharp_ls'
-        -- 'sourcekit',
+        'sourcekit',
     })
     -- lsp_config.biome.setup({
     -- 	capabilities = capabilities,

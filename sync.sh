@@ -1,8 +1,8 @@
 #! /usr/bin/env fish
 
-set dot_configs "borders" "nvim" "fish" "karabiner" "kitty" "sketchybar" "skhd" "yabai" "starship.toml" "starship-tmux.toml" "zsh" "git" "zathura" "aerospace" "scripts" "tmux"
+set dot_configs "borders" "nvim" "fish" "karabiner" "kitty" "sketchybar" "skhd" "yabai" "starship.toml" "starship-tmux.toml" "zsh" "git" "zathura" "aerospace" "scripts" "tmux" "ghostty"
 set home ".clangd"
-set application_support_config "lazygit" "com.mitchellh.ghostty"
+set application_support_config "lazygit"
 
 for source in "$HOME/.config/"$dot_configs \
          "$HOME/Library/Application Support/"$application_support_configs \

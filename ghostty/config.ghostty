@@ -33,3 +33,10 @@ shell-integration-features = cursor
 shell-integration = none
 
 macos-option-as-alt = left
+
+keybind = super+ctrl+t=activate_key_table:tmux
+keybind = tmux/super+ctrl+t=deactivate_key_table
+keybind = tmux/super+t=csi:9001~
+keybind = tmux/super+shift+[=csi:9002~
+keybind = tmux/super+shift+]=csi:9003~
+keybind = tmux/super+w=csi:9004~
