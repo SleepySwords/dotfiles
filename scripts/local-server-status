@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+if command -v process-compose >/dev/null 2>&1; then
+    readarray -t statuses < <(
+        process-compose list -o json |
+        jq -r '.[] |
+            if .status == "Completed" and .exit_code != 0 then
+                "Failed"
+            else
+                .status
+            end'
+    )
+
+    for i in "${statuses[@]}"; do
+        printf ' '
+
+        case "$i" in
+            Running | Launched)
+                printf '#[fg=green]●#[fg=default]'
+                ;;
+            Pending | Queued | Launching | Restarting | Terminating)
+                printf '#[fg=orange]◐#[fg=default]'
+                ;;
+            Error | Failed)
+                printf '#[fg=red]#[fg=default]'
+                ;;
+            Disabled | Skipped | Foreground | Scheduled)
+                printf '#[fg=blue]○#[fg=default]'
+                ;;
+            Completed)
+                printf '#[fg=green]#[fg=default]'
+                ;;
+        esac
+    done
+fi

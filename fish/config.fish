@@ -1,5 +1,5 @@
 # The following lines were added by Docker Desktop to add commands to your PATH.
-set -gx PATH "$HOME/.docker/bin" "$PATH"
+export PATH="$PATH:/Users/ibby/.docker/bin"
 # End of Docker Desktop section.
 
 if status is-interactive
