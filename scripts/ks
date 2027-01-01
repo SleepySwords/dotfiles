@@ -1,37 +1,35 @@
 #!/usr/bin/env bash
 
-verbose=false
-file=""
+GIT_ROOT=$(git rev-parse --path-format=absolute --git-common-dir)/../
 
-# Leading colon (:) enables silent error handling
-# A colon after a letter (f:) means that flag requires an argument
-while getopts ":vf:h" opt; do
-  case $opt in
-    v)
-      verbose=true
-      ;;
-    f)
-      file="$OPTARG" # $OPTARG holds the value passed to -f
-      ;;
-    h)
-      echo "Usage: $0 [-v] [-f filename]"
-      exit 0
-      ;;
-    \?)
-      echo "Invalid option: -$OPTARG" >&2
-      exit 1
-      ;;
-    :)
-      echo "Option -$OPTARG requires an argument." >&2
-      exit 1
-      ;;
-  esac
+if (( $? != 0 )); then
+  echo 'You are not inside a git directory'
+  exit 1
+fi
+
+WORKTREE_FOLDER=${WORKTREE_FOLDER:-.worktrees}
+worktrees=()
+
+mapfile -t -d '' worktrees < <(
+    git worktree list --porcelain |
+        awk -v RS= '{printf "%s%c", $0, 0}'
+)
+
+fzf=()
+directories=()
+
+for i in "${!worktrees[@]}"; do
+    block="${worktrees[$i]}"
+    pattern=$'^worktree ([^\n]*)'
+    if [[ "$block" =~ $pattern ]]; then
+        fzf[$i]="$i $(basename ${BASH_REMATCH[1]})"
+        directories[$i]="${BASH_REMATCH[1]}"
+    fi
 done
 
-# Shift processed flags out so $1, $2, etc. refer to remaining positional arguments
-shift $((OPTIND - 1))
+choice=$(printf '%s\n' "${fzf[@]}" | fzf)
+number=${choice%% *}
 
-echo "Verbose: $verbose"
-echo "File: $file"
-echo "Remaining args: $@"
+echo ${directories[$number]}
 
+ln -sfn "${directories[$number]}" "$GIT_ROOT/$WORKTREE_FOLDER/current"

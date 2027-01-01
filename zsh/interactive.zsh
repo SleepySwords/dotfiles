@@ -39,6 +39,7 @@ alias dtd='dotodo'
 alias la='eza -la'
 alias nvim6='/usr/local/bin/nvim6/bin/nvim'
 alias r='ranger'
+alias t='kc -n main'
 
 # Let Yazi hand its final directory back to the current shell.
 function y() {
